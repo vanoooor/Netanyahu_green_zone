@@ -128,7 +128,8 @@ for(const type of ['needle','dial','frame','set']) {
   if(selected && !SKINS.some(item=>item[0]===selected && item[1]===type)) save.skin[type]=null;
 }
 function skinColor(type,def){const k=SKINS.find(q=>q[0]===save.skin[type]);return k?k[3]:def}
-function store(){try{localStorage.setItem('gz-save',JSON.stringify(save))}catch(e){console.warn('Не удалось сохранить игру:',e)}$('cit').textContent=T[lang].cit+save.cit;if(!$('shop').hidden)shopDraw()}
+function formatCit(value){return new Intl.NumberFormat(lang==='he'?'he-IL':'ru-RU',{maximumFractionDigits:0}).format(value)}
+function store(){try{localStorage.setItem('gz-save',JSON.stringify(save))}catch(e){console.warn('Не удалось сохранить игру:',e)}$('cit').textContent=T[lang].cit+formatCit(save.cit);if(!$('shop').hidden)shopDraw()}
 function add(text,fn,off,cls){const b=document.createElement('button');b.textContent=text;b.disabled=!!off;b.onclick=fn;if(cls)b.className=cls;$('items').appendChild(b);return b}
 const WHEEL=[0,2,0,3,0,2,0,0];
 let bet=1,turn=0,spinning=false;
@@ -275,9 +276,9 @@ function shopDraw(){
   document.body.classList.toggle('set',!!save.skin.set);
   useKipa=!!save.skin.set;if(!$('game').classList.contains('angry'))face(IMG_CALM);
   const L=T[lang],K=S[lang];
-  $('cit').textContent=L.cit+save.cit;
+  $('cit').textContent=L.cit+formatCit(save.cit);
   $('pic').style.borderColor=skinColor('frame','');$('pic').classList.toggle('stars',skinColor('frame','')==='stars'||!!save.skin.set);
-  $('wallet').textContent=L.cit+save.cit;
+  $('wallet').textContent=L.cit+formatCit(save.cit);
   $('items').innerHTML='';$('tabs').innerHTML='';
   K.tabs.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.className=i===tab?'sel':'';b.onclick=()=>{tab=i;result=null;shopDraw()};$('tabs').appendChild(b)});
   if(tab===0)for(const [id,price] of BONUS)
