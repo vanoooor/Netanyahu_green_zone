@@ -401,3 +401,59 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   #screen #openShop, #screen #btn { transition: none; }
 }
+
+
+/* ===== Экран получения гражданства: отдельная компактная раскладка ===== */
+.win #screen {
+  justify-content: flex-start;
+  gap: clamp(8px, 1.35vh, 14px);
+  padding-top: max(112px, calc(env(safe-area-inset-top) + 96px));
+  padding-bottom: max(104px, calc(env(safe-area-inset-bottom) + 88px));
+  scroll-padding-top: 112px;
+}
+.win #screen h1 {
+  width: min(100%, 680px);
+  font-size: clamp(34px, 7.2vw, 66px);
+  line-height: 1;
+  overflow-wrap: normal;
+}
+.win #screen #pass {
+  width: auto;
+  max-width: min(88vw, 680px);
+  height: min(30vh, 290px);
+  object-fit: contain;
+  flex: 0 1 auto;
+  animation: none;
+}
+.win #screen #text {
+  width: min(100%, 640px);
+  font-size: clamp(17px, 2.5vw, 24px);
+  line-height: 1.28;
+}
+.win #bar {
+  z-index: 5;
+  gap: clamp(8px, 2vw, 14px);
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.win #bar button {
+  min-width: 0;
+  max-width: min(44vw, 290px);
+  white-space: normal;
+  font-size: clamp(13px, 2.2vw, 18px);
+}
+@media (max-height: 700px) {
+  .win #screen {
+    padding-top: max(92px, calc(env(safe-area-inset-top) + 78px));
+    padding-bottom: max(86px, calc(env(safe-area-inset-bottom) + 72px));
+    gap: 7px;
+  }
+  .win #screen h1 { font-size: clamp(30px, 6vh, 48px); }
+  .win #screen #pass { height: min(25vh, 190px); }
+  .win #screen #text { font-size: clamp(15px, 2.8vh, 19px); }
+}
+@media (max-width: 420px) {
+  .win #screen { padding-left: 14px; padding-right: 14px; }
+  .win #screen h1 { font-size: clamp(32px, 9vw, 48px); }
+  .win #screen #pass { max-width: 84vw; }
+}

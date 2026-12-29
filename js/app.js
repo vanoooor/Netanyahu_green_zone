@@ -175,7 +175,7 @@ async function sha256(v){
   const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
   return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-const ADMIN_CODE_HASH='13a99ef0728e90978c33ef2c8450ae9f11cdcf618b9adf3ec0103b2eec01a3cb';
+const ADMIN_CODE_HASH='cbe735803d5b99881e435932f20d8afb516fb86e4766b4d1572d7fc2a296b02e';
 const ADMIN_PASS_HASH='66e6b886df07ef655c9680c1b08d4190afd5eface38182bff687bb85c1e03b87';
 const ADMIN_MS=15*60*1000;
 function adminActive(){return save.admin&&save.adminUntil&&Date.now()<save.adminUntil}
